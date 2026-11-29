@@ -48,7 +48,7 @@ It is my individual project and leans hardest on two things:
 
 <br>
 
-Three demo accounts share one pre-populated **Demo Board** at every role, so you can compare the permission matrix right away. You can also register your own account, which makes you the OWNER of any board you create.
+Three demo accounts share one pre-populated **Demo Board** at every role, so you can compare the permission matrix right away. The login page signs you in as any of them with one click. You can also register your own account, which makes you the OWNER of any board you create.
 
 | Role | Email | Password | What to try |
 | :--- | :--- | :--- | :--- |
