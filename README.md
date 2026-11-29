@@ -24,7 +24,7 @@
     <a href="#-overview">Overview</a> · <a href="#-try-it-live">Try it live</a> · <a href="#-highlights">Highlights</a> · <a href="#-preview">Preview</a> · <a href="#-architecture">Architecture</a> · <a href="#-tech-stack">Tech Stack</a> · <a href="#-getting-started">Getting Started</a>
   </p>
 
-  <p><sub>Built as a technical assessment. Independent implementation, not affiliated with or endorsed by any company.</sub></p>
+  <p><sub>An individual project by Sajidur Rahman Sajid.</sub></p>
 </div>
 
 <img src="assets/divider.svg" alt="" width="100%">
@@ -33,7 +33,7 @@
 
 Mini Kanban Board is a small Kanban app. Users register, create boards, share them with other registered users under an explicit **OWNER, EDITOR and VIEWER** role model and organise work across columns and tasks with drag-and-drop.
 
-It was built for a technical assessment and leans hardest on two things:
+It is my individual project and leans hardest on two things:
 
 1. **Order consistency:** the task-move API stays correct and cheap under concurrent and repeated reordering.
 2. **Authorization:** every board, column and task mutation is checked against board membership and role, with defences against cross-board id tampering.
@@ -264,4 +264,4 @@ BSc in CSE at American International University-Bangladesh (AIUB).
   <a href="mailto:sajid.stem@gmail.com"><img src="https://img.shields.io/badge/Email-0B0E1A?style=flat-square&logo=gmail&logoColor=9B8CFA" alt="Email"></a>
 </p>
 
-<div align="center"><sub>Built for a technical assessment and deployed end to end.</sub></div>
+<div align="center"><sub>An individual project, deployed end to end.</sub></div>
