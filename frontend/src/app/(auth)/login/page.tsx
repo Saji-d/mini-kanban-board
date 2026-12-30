@@ -8,6 +8,14 @@ import { FieldError, Input, Label } from '@/components/ui/Input';
 import { ApiError } from '@/lib/api-client';
 import { useAuth } from '@/lib/auth-context';
 
+// Public, shared demo accounts (also listed in the README).
+const DEMO_PASSWORD = 'MiniKanbanDemo1!';
+const DEMO_ACCOUNTS = [
+  { role: 'Owner', email: 'demo.owner@mini-kanban.app', can: 'Full control' },
+  { role: 'Editor', email: 'demo.editor@mini-kanban.app', can: 'Edit tasks' },
+  { role: 'Viewer', email: 'demo.viewer@mini-kanban.app', can: 'Read only' },
+];
+
 export default function LoginPage() {
   const { login } = useAuth();
   const router = useRouter();
@@ -16,8 +24,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
+  async function signIn(email: string, password: string) {
     setError(null);
     setIsSubmitting(true);
     try {
@@ -28,6 +35,17 @@ export default function LoginPage() {
     } finally {
       setIsSubmitting(false);
     }
+  }
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    signIn(email, password);
+  }
+
+  function signInAsDemo(demoEmail: string) {
+    setEmail(demoEmail);
+    setPassword(DEMO_PASSWORD);
+    signIn(demoEmail, DEMO_PASSWORD);
   }
 
   return (
@@ -61,6 +79,30 @@ export default function LoginPage() {
           Sign in
         </Button>
       </form>
+      <div className="mt-5 border-t border-ink-muted/20 pt-4">
+        <p className="mb-2 text-xs font-medium text-ink-muted">Try a demo account (one click)</p>
+        <ul className="space-y-2">
+          {DEMO_ACCOUNTS.map((account) => (
+            <li key={account.role}>
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => signInAsDemo(account.email)}
+                className="w-full rounded-md border border-ink-muted/20 px-3 py-2 text-left text-xs text-ink-muted hover:border-accent disabled:opacity-50"
+              >
+                <span className="flex justify-between">
+                  <span className="font-medium text-accent">{account.role}</span>
+                  <span>{account.can}</span>
+                </span>
+                <span className="mt-0.5 block break-all font-mono">{account.email}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-xs text-ink-muted">
+          Password for all: <span className="font-mono">{DEMO_PASSWORD}</span>
+        </p>
+      </div>
       <p className="mt-4 text-center text-xs text-ink-muted">
         No account?{' '}
         <Link href="/register" className="font-medium text-accent hover:text-accent-hover hover:underline">
